@@ -100,6 +100,8 @@ export interface AIModel {
   provider: string;
   enabled: boolean;
   apiKey?: string;
+  customApiUrl?: string;
+  customModelName?: string;
 }
 
 export interface Exchange {
@@ -123,9 +125,15 @@ export interface CreateTraderRequest {
   ai_model_id: string;
   exchange_id: string;
   initial_balance: number;
+  btc_eth_leverage?: number;
+  altcoin_leverage?: number;
+  trading_symbols?: string;
   custom_prompt?: string;
   override_base_prompt?: boolean;
+  system_prompt_template?: string;
   is_cross_margin?: boolean;
+  use_coin_pool?: boolean;
+  use_oi_top?: boolean;
 }
 
 export interface UpdateModelConfigRequest {
@@ -133,6 +141,8 @@ export interface UpdateModelConfigRequest {
     [key: string]: {
       enabled: boolean;
       api_key: string;
+      custom_api_url?: string;
+      custom_model_name?: string;
     };
   };
 }
@@ -159,6 +169,7 @@ export interface CompetitionTraderData {
   trader_id: string;
   trader_name: string;
   ai_model: string;
+  exchange: string;
   total_equity: number;
   total_pnl: number;
   total_pnl_pct: number;
@@ -170,4 +181,22 @@ export interface CompetitionTraderData {
 export interface CompetitionData {
   traders: CompetitionTraderData[];
   count: number;
+}
+
+// Trader Configuration Data for View Modal
+export interface TraderConfigData {
+  trader_id?: string;
+  trader_name: string;
+  ai_model: string;
+  exchange_id: string;
+  btc_eth_leverage: number;
+  altcoin_leverage: number;
+  trading_symbols: string;
+  custom_prompt: string;
+  override_base_prompt: boolean;
+  is_cross_margin: boolean;
+  use_coin_pool: boolean;
+  use_oi_top: boolean;
+  initial_balance: number;
+  is_running: boolean;
 }
